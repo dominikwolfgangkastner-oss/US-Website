@@ -18,7 +18,9 @@ const PAGES = [
   { key: 'knowledge', en: 'knowledge.html', de: 'de/wissen.html' },
   { key: 'privacy', en: 'privacy-by-design.html', de: 'de/privatsphaere.html' },
   { key: 'faq', en: 'faq.html', de: 'de/faq.html' },
-  { key: 'support', en: 'support.html', de: 'de/support.html' }
+  { key: 'support', en: 'support.html', de: 'de/support.html' },
+  // Privacy policy of the app (order J, 10 Dec 2026): own page per language, not in the menu.
+  { key: 'app-privacy', en: 'app-privacy.html', de: 'de/app-datenschutz.html' }
 ];
 // Legal pages: German first with English below (Austrian law), one file each.
 const LEGAL = [
