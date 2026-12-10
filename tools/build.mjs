@@ -8,6 +8,9 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(root, 'site');
+// Live address (GitHub Pages, since 10 Dec 2026, order I2). Case matters: /us-website/ is 404.
+const BASE = 'https://dominikwolfgangkastner-oss.github.io/US-Website/';
+const abs = (path) => BASE + path.replace(/(^|\/)index\.html$/, '$1');
 
 // Same page in both languages: [English path, German path] (relative to site/).
 const PAGES = [
@@ -65,7 +68,11 @@ function layout({ lang, file, other, otherLang, current, title, description, bod
 <meta name="description" content="${description}">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFF6EE">
-<link rel="icon" href="${rel(file, 'assets/favicon-32.png')}" type="image/png">
+<link rel="canonical" href="${abs(file)}">
+${other ? `<link rel="alternate" hreflang="${lang}" href="${abs(file)}">
+<link rel="alternate" hreflang="${otherLang}" href="${abs(other)}">
+<link rel="alternate" hreflang="x-default" href="${abs(lang === 'en' ? file : other)}">
+` : ''}<link rel="icon" href="${rel(file, 'assets/favicon-32.png')}" type="image/png">
 <link rel="apple-touch-icon" href="${rel(file, 'assets/icon-180.png')}">
 <link rel="stylesheet" href="${rel(file, 'assets/style.css')}">
 </head>

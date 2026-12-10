@@ -21,7 +21,8 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const rel = relative(SITE, file);
   for (const m of html.matchAll(/<(script|iframe)\b/g)) problems.push(`${rel}: <${m[1]}> found (site must not load scripts)`);
-  for (const m of html.matchAll(/<(link|img|source)\b[^>]*\s(?:href|src)="(https?:)?\/\/[^"]*"/g)) problems.push(`${rel}: external resource in <${m[1]}>`);
+  // <link rel="canonical|alternate"> only names an address, the browser loads nothing from it.
+  for (const m of html.matchAll(/<(link|img|source)\b[^>]*\s(?:href|src)="(https?:)?\/\/[^"]*"/g)) if (!/\srel="(canonical|alternate)"/.test(m[0])) problems.push(`${rel}: external resource in <${m[1]}>`);
   for (const m of html.matchAll(/\s(href|src)="([^"]+)"/g)) {
     const url = decode(m[2]);
     if (url.startsWith('mailto:')) { if (!/^mailto:[^@\s]+@[^@\s]+\.[a-z]+$/.test(url)) problems.push(`${rel}: bad mailto ${url}`); continue; }
