@@ -1,6 +1,5 @@
-# GitHub Pages deployment for the US website – NOT ACTIVE.
-# Activate only after the owner's OK: copy this file to .github/workflows/pages.yml
-# and set Settings → Pages → Source to "GitHub Actions".
+# GitHub Pages deployment for the US website (active since 10 Dec 2026, order I2).
+# Settings → Pages → Source must be "GitHub Actions".
 # Publishes the folder site/ as it is (no build step on GitHub).
 name: Deploy website to GitHub Pages
 

@@ -1,7 +1,7 @@
 # US – website
 
 Static website for the iPhone app US. Plain HTML and CSS: no scripts, no cookies,
-no analytics, no external fonts or CDNs. Hosted free on GitHub Pages (once activated).
+no analytics, no external fonts or CDNs. Hosted free on GitHub Pages.
 
 ## Change a text
 1. Edit the fragment in `pages/` (`en/`, `de/`, `legal/`). The first line of each file holds
@@ -17,7 +17,7 @@ no analytics, no external fonts or CDNs. Hosted free on GitHub Pages (once activ
 | `site/assets/style.css` | the only stylesheet (edit directly) |
 | `tools/make-chart.mjs` | builds graphic 1 `site/assets/chart-28-{en,de}.svg` – the chart text lives here, the image descriptions (`alt`) in `pages/*/home.html` and `pages/*/knowledge.html` |
 | `tools/make-icons.cjs` | small icons from the app icon (one-off, needs `sharp`) |
-| `deploy/pages.yml` | GitHub Pages workflow – **not active** until moved to `.github/workflows/` |
+| `.github/workflows/pages.yml` | GitHub Pages workflow: every push to `main` publishes `site/` |
 
 Node 22 or later, no `npm install` needed.
 
