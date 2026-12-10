@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="t d" lang="de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title id="t">28 Tage: sie vs. er</title><desc id="d">Eine einfache Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat. Östradiol, eine Form von Östrogen, hat vor dem Eisprung einen Gipfel und in der zweiten Hälfte einen zweiten. LH, das den Eisprung auslöst, und FSH, das Eibläschen reifen lässt, haben um den Eisprung eine steile Spitze. Progesteron, das Gelbkörperhormon, steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Linie hat ihre eigene Skala.</desc>
+<title id="t">28 Tage: sie vs. er</title><desc id="d">Eine einfache Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat. Östradiol, eine Form von Östrogen, hat vor dem Eisprung einen Gipfel und in der zweiten Hälfte einen zweiten. LH, das den Eisprung auslöst, und FSH, das Eibläschen reifen lässt, haben um den Eisprung eine steile Spitze. Progesteron, das Gelbkörperhormon, steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Linie hat ihre eigene Skala. Keine Vorhersage für einzelne Personen – nicht zur Verhütung.</desc>
 <rect width="960" height="640" rx="20" fill="#FFFFFF"/>
 <line x1="70" y1="50" x2="197.4" y2="50" stroke="#5A6375" stroke-width="2"/>
 <line x1="70" y1="45" x2="70" y2="55" stroke="#5A6375" stroke-width="2"/><line x1="197.4" y1="45" x2="197.4" y2="55" stroke="#5A6375" stroke-width="2"/>
@@ -37,8 +37,9 @@
 <line x1="707" y1="504" x2="707" y2="510" stroke="#8A93A6" stroke-width="1.5"/><text x="707" y="528" fill="#3B4252" font-size="14" text-anchor="middle">Tag 21</text>
 <line x1="930" y1="316" x2="930" y2="322" stroke="#8A93A6" stroke-width="1.5"/><text x="930" y="340" fill="#3B4252" font-size="14" text-anchor="middle">Tag 28</text>
 <line x1="930" y1="504" x2="930" y2="510" stroke="#8A93A6" stroke-width="1.5"/><text x="930" y="528" fill="#3B4252" font-size="14" text-anchor="middle">Tag 28</text>
-<text x="30" y="566" fill="#4A5262" font-size="13">Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala, die Höhen lassen sich nicht</text>
-<text x="30" y="584" fill="#4A5262" font-size="13">vergleichen. Der Einfachheit halber 28 Tage. Nur etwa 13 % der Zyklen dauern genau 28 Tage (Bull 2019).</text>
-<text x="30" y="602" fill="#4A5262" font-size="13">Quellen: typische Tageswerte nach Häggström 2014, geglättet. Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009</text>
-<text x="30" y="620" fill="#4A5262" font-size="13">und Diver 2003.</text>
+<text x="30" y="554" fill="#1C212E" font-size="13" font-weight="700">Keine Vorhersage für einzelne Personen – nicht zur Verhütung.</text>
+<text x="30" y="572" fill="#4A5262" font-size="13">Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala, die Höhen lassen sich nicht</text>
+<text x="30" y="590" fill="#4A5262" font-size="13">vergleichen. Der Einfachheit halber 28 Tage. Nur etwa 13 % der Zyklen dauern genau 28 Tage (Bull 2019).</text>
+<text x="30" y="608" fill="#4A5262" font-size="13">Quellen: typische Tageswerte nach Häggström 2014, geglättet. Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009</text>
+<text x="30" y="626" fill="#4A5262" font-size="13">und Diver 2003.</text>
 </svg>

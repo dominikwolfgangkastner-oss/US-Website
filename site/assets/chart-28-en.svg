@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="t d" lang="en" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title id="t">28 days: her vs. him</title><desc id="d">A simple chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month. Estradiol, a form of estrogen, peaks before ovulation and again in the second half. LH, which triggers ovulation, and FSH, which helps egg sacs grow, peak sharply around ovulation. Progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each line has its own scale.</desc>
+<title id="t">28 days: her vs. him</title><desc id="d">A simple chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month. Estradiol, a form of estrogen, peaks before ovulation and again in the second half. LH, which triggers ovulation, and FSH, which helps egg sacs grow, peak sharply around ovulation. Progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each line has its own scale. Not a forecast for any one person – not for contraception.</desc>
 <rect width="960" height="640" rx="20" fill="#FFFFFF"/>
 <line x1="70" y1="50" x2="197.4" y2="50" stroke="#5A6375" stroke-width="2"/>
 <line x1="70" y1="45" x2="70" y2="55" stroke="#5A6375" stroke-width="2"/><line x1="197.4" y1="45" x2="197.4" y2="55" stroke="#5A6375" stroke-width="2"/>
@@ -37,8 +37,9 @@
 <line x1="707" y1="504" x2="707" y2="510" stroke="#8A93A6" stroke-width="1.5"/><text x="707" y="528" fill="#3B4252" font-size="14" text-anchor="middle">Day 21</text>
 <line x1="930" y1="316" x2="930" y2="322" stroke="#8A93A6" stroke-width="1.5"/><text x="930" y="340" fill="#3B4252" font-size="14" text-anchor="middle">Day 28</text>
 <line x1="930" y1="504" x2="930" y2="510" stroke="#8A93A6" stroke-width="1.5"/><text x="930" y="528" fill="#3B4252" font-size="14" text-anchor="middle">Day 28</text>
-<text x="30" y="566" fill="#4A5262" font-size="13">A simple drawing – every body is different. Each line has its own scale, so heights can’t be compared. 28 days are</text>
-<text x="30" y="584" fill="#4A5262" font-size="13">shown to keep it simple. Only about 13% of cycles last exactly 28 days (Bull 2019).</text>
-<text x="30" y="602" fill="#4A5262" font-size="13">Sources: typical daily values from Häggström 2014, smoothed. Testosterone rhythm simplified from Brambilla 2009 and</text>
-<text x="30" y="620" fill="#4A5262" font-size="13">Diver 2003.</text>
+<text x="30" y="554" fill="#1C212E" font-size="13" font-weight="700">Not a forecast for any one person – not for contraception.</text>
+<text x="30" y="572" fill="#4A5262" font-size="13">A simple drawing – every body is different. Each line has its own scale, so heights can’t be compared. 28 days are</text>
+<text x="30" y="590" fill="#4A5262" font-size="13">shown to keep it simple. Only about 13% of cycles last exactly 28 days (Bull 2019).</text>
+<text x="30" y="608" fill="#4A5262" font-size="13">Sources: typical daily values from Häggström 2014, smoothed. Testosterone rhythm simplified from Brambilla 2009 and</text>
+<text x="30" y="626" fill="#4A5262" font-size="13">Diver 2003.</text>
 </svg>

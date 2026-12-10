@@ -25,7 +25,7 @@ const DATA = {
 const T = {
   en: {
     title: '28 days: her vs. him',
-    desc: 'A simple chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month. Estradiol, a form of estrogen, peaks before ovulation and again in the second half. LH, which triggers ovulation, and FSH, which helps egg sacs grow, peak sharply around ovulation. Progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each line has its own scale.',
+    desc: 'A simple chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month. Estradiol, a form of estrogen, peaks before ovulation and again in the second half. LH, which triggers ovulation, and FSH, which helps egg sacs grow, peak sharply around ovulation. Progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each line has its own scale. Not a forecast for any one person – not for contraception.',
     her: 'HER · a menstrual cycle',
     him: 'HIM · testosterone',
     himNote: 'up in the morning, down by evening – every day the same',
@@ -35,11 +35,12 @@ const T = {
     day: 'Day',
     yAxis: 'each line on its own scale',
     foot1: 'A simple drawing – every body is different. Each line has its own scale, so heights can’t be compared. 28 days are shown to keep it simple. Only about 13% of cycles last exactly 28 days (Bull 2019).',
-    foot2: 'Sources: typical daily values from Häggström 2014, smoothed. Testosterone rhythm simplified from Brambilla 2009 and Diver 2003.'
+    foot2: 'Sources: typical daily values from Häggström 2014, smoothed. Testosterone rhythm simplified from Brambilla 2009 and Diver 2003.',
+    foot0: 'Not a forecast for any one person – not for contraception.'
   },
   de: {
     title: '28 Tage: sie vs. er',
-    desc: 'Eine einfache Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat. Östradiol, eine Form von Östrogen, hat vor dem Eisprung einen Gipfel und in der zweiten Hälfte einen zweiten. LH, das den Eisprung auslöst, und FSH, das Eibläschen reifen lässt, haben um den Eisprung eine steile Spitze. Progesteron, das Gelbkörperhormon, steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Linie hat ihre eigene Skala.',
+    desc: 'Eine einfache Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat. Östradiol, eine Form von Östrogen, hat vor dem Eisprung einen Gipfel und in der zweiten Hälfte einen zweiten. LH, das den Eisprung auslöst, und FSH, das Eibläschen reifen lässt, haben um den Eisprung eine steile Spitze. Progesteron, das Gelbkörperhormon, steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Linie hat ihre eigene Skala. Keine Vorhersage für einzelne Personen – nicht zur Verhütung.',
     her: 'SIE · ein Menstruationszyklus',
     him: 'ER · Testosteron',
     himNote: 'morgens hoch, abends tiefer – jeden Tag gleich',
@@ -49,7 +50,8 @@ const T = {
     day: 'Tag',
     yAxis: 'jede Linie auf eigener Skala',
     foot1: 'Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala, die Höhen lassen sich nicht vergleichen. Der Einfachheit halber 28 Tage. Nur etwa 13 % der Zyklen dauern genau 28 Tage (Bull 2019).',
-    foot2: 'Quellen: typische Tageswerte nach Häggström 2014, geglättet. Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009 und Diver 2003.'
+    foot2: 'Quellen: typische Tageswerte nach Häggström 2014, geglättet. Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009 und Diver 2003.',
+    foot0: 'Keine Vorhersage für einzelne Personen – nicht zur Verhütung.'
   }
 };
 
@@ -149,7 +151,9 @@ function svg(lang) {
 
   // Footnotes (wrapped by hand to stay inside the frame).
   const wrap = (s, max) => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > max) { out.push(line.trim()); line = w; } else line += ' ' + w; } out.push(line.trim()); return out; };
-  let y = 566;
+  // Line 1: the "not a forecast" note, bold, so the SVG says it even when opened alone (W5).
+  let y = 554;
+  parts.push(`<text x="${X0 - 40}" y="${y}" fill="#1C212E" font-size="13" font-weight="700">${t.foot0}</text>`); y += 18;
   for (const s of [t.foot1, t.foot2]) for (const l of wrap(s, 118)) { parts.push(`<text x="${X0 - 40}" y="${y}" fill="#4A5262" font-size="13">${l.replace(/&/g, '&amp;')}</text>`); y += 18; }
   parts.push('</svg>');
   return parts.join('\n');
