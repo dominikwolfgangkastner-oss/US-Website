@@ -5,7 +5,8 @@
 // Testosterone: morning peak, evening low (Brambilla et al. 2009; Diver et al. 2003);
 // the drawn swing (about 38 % of the peak) is larger than the 20–25 % between 8:00 and
 // 16:00 (Brambilla), as the 24 h measurements (Diver) found a larger swing over the whole day.
-// Colour-safe: every curve also differs by line pattern and carries a direct label.
+// Colour-safe: every curve also differs by line pattern and carries a direct label;
+// each hormone label has a short plain-words note (order I, 9 Dec 2026).
 // Usage: node tools/make-chart.mjs  → site/assets/chart-28-en.svg, chart-28-de.svg
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,29 +25,33 @@ const DATA = {
 const T = {
   en: {
     title: '28 days: her vs. him',
-    desc: 'Schematic chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month – estradiol peaks before ovulation and again in the luteal phase, LH and FSH peak sharply around ovulation, progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each curve on its own scale.',
+    desc: 'A simple chart over 28 days. Top: four hormones of a menstrual cycle rise and fall over the month. Estradiol, a form of estrogen, peaks before ovulation and again in the second half. LH, which triggers ovulation, and FSH, which helps egg sacs grow, peak sharply around ovulation. Progesterone rises in the second half. Bottom: testosterone in men follows a daily rhythm, high in the morning and lower in the evening, and looks the same every day of the month. Each line has its own scale. Not a forecast for any one person – not for contraception.',
     her: 'HER · a menstrual cycle',
     him: 'HIM · testosterone',
     himNote: 'up in the morning, down by evening – every day the same',
     names: { e2: 'Estradiol', p4: 'Progesterone', lh: 'LH', fsh: 'FSH', t: 'Testosterone' },
-    phases: ['Period', 'Follicular phase', 'Ovulation (approx.)', 'Luteal phase'],
+    notes: { e2: '(estrogen)', p4: 'high after ovulation', lh: 'triggers ovulation', fsh: 'helps egg sacs grow' },
+    phases: ['Period', 'First half (follicular)', 'Ovulation (about)', 'Second half (luteal)'],
     day: 'Day',
-    yAxis: 'each on its own scale',
-    foot1: 'Schematic – every body is different. Each curve on its own scale. A 28-day cycle is shown for simplicity; only about 13% of cycles are exactly 28 days (Bull 2019).',
-    foot2: 'Sources: cycle drawn schematically from median day-by-day values, Häggström 2014 (WikiJournal of Medicine), smoothed and rescaled; testosterone rhythm simplified after Brambilla 2009, Diver 2003.'
+    yAxis: 'each line on its own scale',
+    foot1: 'A simple drawing – every body is different. Each line has its own scale, so heights can’t be compared. 28 days are shown to keep it simple. Only about 13% of cycles last exactly 28 days (Bull 2019).',
+    foot2: 'Sources: typical daily values from Häggström 2014, smoothed. Testosterone rhythm simplified from Brambilla 2009 and Diver 2003.',
+    foot0: 'Not a forecast for any one person – not for contraception.'
   },
   de: {
     title: '28 Tage: sie vs. er',
-    desc: 'Schematische Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat – Östradiol hat vor dem Eisprung einen Gipfel und in der Lutealphase einen zweiten, LH und FSH haben um den Eisprung eine steile Spitze, Progesteron steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Kurve auf eigener Skala.',
+    desc: 'Eine einfache Grafik über 28 Tage. Oben: Vier Hormone eines Menstruationszyklus steigen und fallen über den Monat. Östradiol, eine Form von Östrogen, hat vor dem Eisprung einen Gipfel und in der zweiten Hälfte einen zweiten. LH, das den Eisprung auslöst, und FSH, das Eibläschen reifen lässt, haben um den Eisprung eine steile Spitze. Progesteron, das Gelbkörperhormon, steigt in der zweiten Hälfte. Unten: Testosteron bei Männern folgt einem Tagesrhythmus, morgens hoch, abends niedriger, und sieht an jedem Tag des Monats gleich aus. Jede Linie hat ihre eigene Skala. Keine Vorhersage für einzelne Personen – nicht zur Verhütung.',
     her: 'SIE · ein Menstruationszyklus',
     him: 'ER · Testosteron',
     himNote: 'morgens hoch, abends tiefer – jeden Tag gleich',
     names: { e2: 'Östradiol', p4: 'Progesteron', lh: 'LH', fsh: 'FSH', t: 'Testosteron' },
-    phases: ['Periode', 'Follikelphase', 'Eisprung (ca.)', 'Lutealphase'],
+    notes: { e2: '(Östrogen)', p4: '(Gelbkörperhormon)', lh: 'löst den Eisprung aus', fsh: 'lässt Eibläschen reifen' },
+    phases: ['Periode', 'Erste Hälfte (Follikelphase)', 'Eisprung (ca.)', 'Zweite Hälfte (Lutealphase)'],
     day: 'Tag',
-    yAxis: 'jede Kurve auf eigener Skala',
-    foot1: 'Schematisch – jeder Körper ist anders. Jede Kurve auf eigener Skala. Der Einfachheit halber 28 Tage; nur etwa 13 % der Zyklen dauern genau 28 Tage (Bull 2019).',
-    foot2: 'Quellen: Zyklus schematisch nach mittleren Tageswerten, Häggström 2014 (WikiJournal of Medicine), geglättet und neu skaliert; Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009, Diver 2003.'
+    yAxis: 'jede Linie auf eigener Skala',
+    foot1: 'Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala, die Höhen lassen sich nicht vergleichen. Der Einfachheit halber 28 Tage. Nur etwa 13 % der Zyklen dauern genau 28 Tage (Bull 2019).',
+    foot2: 'Quellen: typische Tageswerte nach Häggström 2014, geglättet. Testosteron-Tagesrhythmus vereinfacht nach Brambilla 2009 und Diver 2003.',
+    foot0: 'Keine Vorhersage für einzelne Personen – nicht zur Verhütung.'
   }
 };
 
@@ -96,8 +101,10 @@ function path(d, s) {
   return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} stroke-linecap="${s.cap ?? 'butt'}" stroke-linejoin="round"/>`;
 }
 
-function label(x, y, text, color, anchor = 'start') {
-  return `<text x="${f(x)}" y="${f(y)}" fill="${color}" font-size="17" font-weight="700" text-anchor="${anchor}">${text}</text>`;
+// Name in bold, with a short plain-words note on the line below.
+function label(x, y, text, color, anchor = 'start', note = '') {
+  const second = note ? `<tspan x="${f(x)}" dy="18" font-size="14" font-weight="500">${note}</tspan>` : '';
+  return `<text x="${f(x)}" y="${f(y)}" fill="${color}" font-size="17" font-weight="700" text-anchor="${anchor}">${text}${second}</text>`;
 }
 
 function svg(lang) {
@@ -125,10 +132,10 @@ function svg(lang) {
   parts.push(`<text x="44" y="${(TOP.y0 + TOP.y1) / 2}" fill="#5A6375" font-size="12" transform="rotate(-90 44 ${(TOP.y0 + TOP.y1) / 2})" text-anchor="middle">${t.yAxis}</text>`);
   for (const key of ['fsh', 'lh', 'p4', 'e2']) parts.push(path(smooth(herPoints(key)), STYLE[key]));
   // Direct labels next to each curve's peak.
-  parts.push(label(dayX(12.2), TOP.y0 + 4, t.names.e2, STYLE.e2.color, 'end'));
-  parts.push(label(dayX(14.7), TOP.y0 + 4, t.names.lh, STYLE.lh.color, 'start'));
-  parts.push(label(dayX(23.3), TOP.y0 + 12, t.names.p4, STYLE.p4.color, 'start'));
-  parts.push(label(dayX(1.6), TOP.y1 - 0.7 * (TOP.y1 - TOP.y0), t.names.fsh, STYLE.fsh.color, 'start'));
+  parts.push(label(dayX(12.2), TOP.y0 + 4, t.names.e2, STYLE.e2.color, 'end', t.notes.e2));
+  parts.push(label(dayX(14.7), TOP.y0 + 4, t.names.lh, STYLE.lh.color, 'start', t.notes.lh));
+  parts.push(label(dayX(23.3), TOP.y0 + 12, t.names.p4, STYLE.p4.color, 'start', t.notes.p4));
+  parts.push(label(dayX(1.6), TOP.y1 - 0.4 * (TOP.y1 - TOP.y0), t.names.fsh, STYLE.fsh.color, 'start', t.notes.fsh));
 
   // His panel.
   parts.push(`<line x1="${X0}" y1="${BOT.y1}" x2="${X1}" y2="${BOT.y1}" stroke="#8A93A6" stroke-width="1.5"/>`);
@@ -144,7 +151,9 @@ function svg(lang) {
 
   // Footnotes (wrapped by hand to stay inside the frame).
   const wrap = (s, max) => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > max) { out.push(line.trim()); line = w; } else line += ' ' + w; } out.push(line.trim()); return out; };
-  let y = 566;
+  // Line 1: the "not a forecast" note, bold, so the SVG says it even when opened alone (W5).
+  let y = 554;
+  parts.push(`<text x="${X0 - 40}" y="${y}" fill="#1C212E" font-size="13" font-weight="700">${t.foot0}</text>`); y += 18;
   for (const s of [t.foot1, t.foot2]) for (const l of wrap(s, 118)) { parts.push(`<text x="${X0 - 40}" y="${y}" fill="#4A5262" font-size="13">${l.replace(/&/g, '&amp;')}</text>`); y += 18; }
   parts.push('</svg>');
   return parts.join('\n');

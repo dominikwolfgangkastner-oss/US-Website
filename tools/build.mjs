@@ -25,7 +25,7 @@ const LEGAL = [
 
 const NAV = {
   en: [['home', 'Home'], ['knowledge', 'Knowledge'], ['privacy', 'Privacy by design'], ['faq', 'FAQ'], ['support', 'Support']],
-  de: [['home', 'Start'], ['knowledge', 'Wissen'], ['privacy', 'Privatsphäre'], ['faq', 'FAQ'], ['support', 'Support']]
+  de: [['home', 'Start'], ['knowledge', 'Wissen'], ['privacy', 'Privatsphäre'], ['faq', 'Fragen'], ['support', 'Support']]
 };
 const UI = {
   en: { skip: 'Skip to content', nav: 'Main', switchTo: 'Deutsch', impressum: 'Imprint (Impressum)', privacy: 'Privacy policy (Datenschutz)', foot: 'US – together through the cycle. Estimates – not for contraception.' },

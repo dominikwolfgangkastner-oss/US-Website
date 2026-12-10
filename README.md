@@ -20,3 +20,10 @@ no analytics, no external fonts or CDNs. Hosted free on GitHub Pages (once activ
 | `deploy/pages.yml` | GitHub Pages workflow – **not active** until moved to `.github/workflows/` |
 
 Node 22 or later, no `npm install` needed.
+
+## Decisions
+- **her/him on the website stays (W4, owner 7 Dec 2026, confirmed 10 Dec 2026).** The website is
+  advertising and speaks about one common kind of couple; the home page says that US works for
+  every couple where one partner has a cycle. The app itself stays neutral (rules in the app repo).
+- **Graphic note (W5, 10 Dec 2026):** the chart SVG itself says "Not a forecast for any one
+  person – not for contraception", so it holds even when the image is opened on its own.
