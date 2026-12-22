@@ -64,7 +64,7 @@ const T = {
     day: {
       title: 'One day: testosterone in men',
       desc: 'A simple drawing of one day. Testosterone in men is highest in the morning, falls during the day and is lowest in the evening and at night. Then it rises again towards the morning. It looks about the same every day. The vertical axis only shows more or less.',
-      ticks: ['midnight', '6 am', 'noon', '6 pm', 'midnight'], hi: 'morning: highest', lo: 'evening: lower',
+      ticks: ['midnight', '6 am', 'noon', '6 pm', 'midnight'], hi: 'morning: highest', lo: 'evening: lowest',
       foot: 'Every day about the same. Sources: Brambilla 2009, Diver 2003.'
     },
     life: {
@@ -100,24 +100,24 @@ const T = {
     day: {
       title: 'Ein Tag: Testosteron bei Männern',
       desc: 'Eine einfache Zeichnung über einen Tag. Testosteron ist bei Männern am Morgen am höchsten, fällt über den Tag und ist am Abend und in der Nacht am niedrigsten. Gegen Morgen steigt es wieder. Das sieht jeden Tag ungefähr gleich aus. Die senkrechte Achse zeigt nur mehr oder weniger.',
-      ticks: ['Mitternacht', '6 Uhr', 'Mittag', '18 Uhr', 'Mitternacht'], hi: 'morgens: am höchsten', lo: 'abends: niedriger',
+      ticks: ['Mitternacht', '6 Uhr', 'Mittag', '18 Uhr', 'Mitternacht'], hi: 'morgens: am höchsten', lo: 'abends: am niedrigsten',
       foot: 'Jeden Tag ungefähr gleich. Quellen: Brambilla 2009, Diver 2003.'
     },
     life: {
       title: 'Ein Leben: Östrogen und Progesteron über die Jahre',
-      desc: 'Eine einfache Zeichnung von der Kindheit bis nach der Menopause. In der Kindheit sind beide Hormone niedrig. In der Pubertät steigen sie. In den Jahren mit Zyklus gehen sie jeden Monat auf und ab. In der Perimenopause, den Jahren bevor die Periode aufhört, schwankt Östrogen stark und Progesteron sinkt, weil der Eisprung seltener wird. Nach der Menopause bleiben beide niedrig. Die Alter sind typisch, nicht fest: Die Menopause kommt meist zwischen 45 und 55. Die senkrechte Achse zeigt nur mehr oder weniger. Keine Vorhersage für einzelne Personen.',
+      desc: 'Eine einfache Zeichnung von der Kindheit bis nach der Menopause. In der Kindheit sind beide Hormone niedrig. In der Pubertät steigen sie. In den Jahren mit Zyklus gehen sie jeden Monat auf und ab. In der Perimenopause, den Jahren, bevor die Periode aufhört, schwankt Östrogen stark und Progesteron sinkt, weil der Eisprung seltener wird. Nach der Menopause bleiben beide niedrig. Die Altersangaben sind typisch, nicht fest: Die Menopause kommt meist zwischen 45 und 55. Die senkrechte Achse zeigt nur mehr oder weniger. Keine Vorhersage für einzelne Personen.',
       stages: [['Kind-', 'heit'], ['Pubertät'], ['Jahre mit Zyklus', 'jeden Monat auf und ab'], ['Peri-', 'menopause'], ['Menopause', 'und danach']],
       names: { e: 'Östrogen', p: 'Progesteron' }, age: 'Alter (Jahre)',
       swing: 'starke Schwankungen', foot: ['Das Alter ist von Person zu Person verschieden. Die Menopause kommt meist zwischen 45 und 55.', 'Keine Vorhersage für einzelne Personen. Quellen: NHS; Harlow 2012 (Stadien des reproduktiven Alterns).']
     },
     moods: {
       title: 'Stimmungen in den Phasen',
-      desc: 'Ein Ring wie in der App, mit den Phasen in ihren App-Farben und dem Gesicht der App für jede Phase. Periode: viele lassen es ruhig angehen. Nach der Periode: die Energie kommt oft zurück. Rund um den Eisprung: viele sind gesellig. Nach dem Eisprung: ein ruhigeres, gleichmäßiges Tempo. Vor der Periode: müde oder gereizt ist okay. In der Mitte: Jeder Körper ist anders – eine Stimmung ist ein Anlass zu fragen, keine Regel.',
+      desc: 'Ein Ring wie in der App, mit den Phasen in ihren App-Farben und dem Gesicht der App für jede Phase. Periode: viele lassen es ruhig angehen. Nach der Periode: die Energie kommt oft zurück. Rund um den Eisprung: viele sind gesellig. Nach dem Eisprung: ein ruhigeres, gleichmäßigeres Tempo. Vor der Periode: müde oder gereizt ist okay. In der Mitte: Jeder Körper ist anders – eine Stimmung ist ein Anlass zu fragen, keine Regel.',
       items: [
         ['period', '😣', 'Periode', 'Viele lassen es ruhig angehen'],
         ['follicular', '😊', 'Nach der Periode', 'Die Energie kommt oft zurück'],
         ['fertile', '😏', 'Rund um den Eisprung', 'Viele sind gesellig'],
-        ['luteal', '😌', 'Nach dem Eisprung', 'Ruhigeres, gleichmäßiges Tempo'],
+        ['luteal', '😌', 'Nach dem Eisprung', 'Ruhigeres, gleichmäßigeres Tempo'],
         ['preperiod', '😤', 'Vor der Periode', 'Müde oder gereizt ist okay']
       ],
       centre: ['Jeder Körper', 'ist anders'], centre2: ['Eine Stimmung ist ein', 'Anlass zu fragen.']
@@ -223,11 +223,12 @@ function life(t) {
 }
 
 // ── C: moods across the phases ─────────────────────────────────────────────
-function moods(t) {
-  const m = t.moods, W = 960, H = 620, CX = 480, CY = 330, R = 150, SW = 34;
+// tall = upright version for phones (design review W2): ring on top, the phases as a list below.
+function moods(t, tall = false) {
+  const m = t.moods, W = tall ? 400 : 960, H = tall ? 720 : 620, CX = W / 2, CY = tall ? 220 : 330, R = tall ? 120 : 150, SW = tall ? 30 : 34;
   const days = { period: 5, follicular: 3, fertile: 6, luteal: 9, preperiod: 5 };
   const pt = (ang, r) => [CX + r * Math.sin(ang), CY - r * Math.cos(ang)];
-  let b = txt(W / 2, 46, m.title, { a: 'middle', s: 24, w: 700 });
+  let b = txt(W / 2, 46, m.title, { a: 'middle', s: tall ? 21 : 24, w: 700 });
   let start = 0;
   for (const [k, face, name, line] of m.items) {
     const span = (days[k] / 28) * 2 * Math.PI, a0 = start + 0.025, a1 = start + span - 0.025, mid = start + span / 2;
@@ -235,14 +236,21 @@ function moods(t) {
     b += `<path d="M${r1(sx)},${r1(sy)} A${R},${R} 0 ${span > Math.PI ? 1 : 0} 1 ${r1(ex)},${r1(ey)}" fill="none" stroke="${PH[k][0]}" stroke-width="${SW}" stroke-linecap="round"/>`;
     const [fx, fy] = pt(mid, R);
     b += `<circle cx="${r1(fx)}" cy="${r1(fy)}" r="21" fill="#FFFFFF"/>` + txt(fx, fy + 9, face, { a: 'middle', s: 26 });
+    if (tall) {
+      const i = m.items.findIndex((it) => it[0] === k), ry = 400 + i * 62;
+      b += `<rect x="24" y="${ry - 26}" width="${W - 48}" height="54" rx="12" fill="${PH[k][1]}"/><rect x="24" y="${ry - 26}" width="6" height="54" rx="3" fill="${PH[k][0]}"/>`;
+      b += txt(46, ry + 9, face, { s: 24 }) + txt(84, ry - 3, name, { s: 16, w: 700 }) + txt(84, ry + 17, line, { s: 14.5, c: INK2 });
+      start += span;
+      continue;
+    }
     // Label outside the ring, anchored by side.
     const [lx, ly] = pt(mid, R + 62), side = Math.sin(mid) > 0.25 ? 'start' : Math.sin(mid) < -0.25 ? 'end' : 'middle';
     const dy = Math.cos(mid) > 0.6 ? -18 : Math.cos(mid) < -0.6 ? 22 : 0;
     b += txt(lx, ly + dy, name, { a: side, s: 16, w: 700 }) + txt(lx, ly + dy + 20, line, { a: side, s: 14.5, c: INK2 });
     start += span;
   }
-  b += lines(CX, CY - 22, m.centre, { a: 'middle', s: 19, w: 700, lh: 23 });
-  b += lines(CX, CY + 30, m.centre2, { a: 'middle', s: 13.5, c: INK2, lh: 18 });
+  b += lines(CX, CY - 22, m.centre, { a: 'middle', s: tall ? 17 : 19, w: 700, lh: 21 });
+  b += lines(CX, CY + 26, m.centre2, { a: 'middle', s: tall ? 12.5 : 13.5, c: INK2, lh: 17 });
   return svg(W, H, m.title, m.desc, b);
 }
 
@@ -252,5 +260,6 @@ for (const lang of ['en', 'de']) {
   writeFileSync(join(out, `day-${lang}.svg`), day(t));
   writeFileSync(join(out, `life-${lang}.svg`), life(t));
   writeFileSync(join(out, `moods-${lang}.svg`), moods(t));
+  writeFileSync(join(out, `moods-tall-${lang}.svg`), moods(t, true));
 }
-console.log('8 graphics');
+console.log('10 graphics');
