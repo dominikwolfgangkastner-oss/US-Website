@@ -15,9 +15,10 @@ const abs = (path) => BASE + path.replace(/(^|\/)index\.html$/, '$1');
 // Same page in both languages: [English path, German path] (relative to site/).
 const PAGES = [
   { key: 'home', en: 'index.html', de: 'de/index.html' },
-  { key: 'knowledge', en: 'knowledge.html', de: 'de/wissen.html' },
+  // Relaunch (order W2, 21 Dec 2026): "Knowledge" became "Background"; FAQ and Support are one page
+  // at the support address (App Store Connect and the app link to support.html).
+  { key: 'background', en: 'background.html', de: 'de/hintergrund.html' },
   { key: 'privacy', en: 'privacy-by-design.html', de: 'de/privatsphaere.html' },
-  { key: 'faq', en: 'faq.html', de: 'de/faq.html' },
   { key: 'support', en: 'support.html', de: 'de/support.html' },
   // Privacy policy of the app (order J, 10 Dec 2026): own page per language, not in the menu.
   { key: 'app-privacy', en: 'app-privacy.html', de: 'de/app-datenschutz.html' }
@@ -28,21 +29,31 @@ const LEGAL = [
   { key: 'datenschutz', file: 'datenschutz.html' }
 ];
 
+// Old addresses keep working: a small page that forwards (no script, meta refresh + link).
+const REDIRECTS = [
+  { from: 'knowledge.html', to: 'background.html', lang: 'en' },
+  { from: 'de/wissen.html', to: 'de/hintergrund.html', lang: 'de' },
+  { from: 'faq.html', to: 'support.html', lang: 'en' },
+  { from: 'de/faq.html', to: 'de/support.html', lang: 'de' }
+];
+
 const NAV = {
-  en: [['home', 'Home'], ['knowledge', 'Knowledge'], ['privacy', 'Privacy by design'], ['faq', 'FAQ'], ['support', 'Support']],
-  de: [['home', 'Start'], ['knowledge', 'Wissen'], ['privacy', 'Privatsphäre'], ['faq', 'Fragen'], ['support', 'Support']]
+  en: [['home', 'Home'], ['background', 'Background'], ['privacy', 'Privacy'], ['support', 'FAQ & Support']],
+  de: [['home', 'Start'], ['background', 'Hintergrund'], ['privacy', 'Privatsphäre'], ['support', 'Fragen & Support']]
 };
+// The beta (order W2): TestFlight public link; later replaced by the App Store badge.
+const BETA = 'https://testflight.apple.com/join/pq142rdV';
 const UI = {
-  en: { skip: 'Skip to content', nav: 'Main', switchTo: 'Deutsch', impressum: 'Imprint (Impressum)', privacy: 'Privacy policy (Datenschutz)', foot: 'US – together through the cycle. Estimates – not for contraception.' },
-  de: { skip: 'Zum Inhalt', nav: 'Hauptmenü', switchTo: 'English', impressum: 'Impressum', privacy: 'Datenschutzerklärung', foot: 'US – zusammen durch den Zyklus. Schätzungen – nicht zur Verhütung.' }
+  en: { skip: 'Skip to content', nav: 'Main', switchTo: 'Deutsch', impressum: 'Imprint (Impressum)', privacy: 'Website privacy policy (Datenschutz)', appPrivacy: 'App privacy policy', foot: 'US – together through the cycle. Estimates – not for contraception.' },
+  de: { skip: 'Zum Inhalt', nav: 'Hauptmenü', switchTo: 'English', impressum: 'Impressum', privacy: 'Datenschutz Website', appPrivacy: 'Datenschutz App', foot: 'US – zusammen durch den Zyklus. Schätzungen – nicht zur Verhütung.' }
 };
 
-// The support address, written so simple address harvesters do not find it:
-// every character as an HTML entity, plus a hidden decoy part that is neither
-// shown, read aloud nor copied.
+// The support address: every character as an HTML entity, so simple address harvesters
+// do not find it. Order W2 (21 Dec 2026): no hidden ".nospam" decoy any more – without CSS
+// (reader view, search previews, text browsers) it showed a wrong address.
 const enc = (s) => [...s].map((c) => `&#${c.codePointAt(0)};`).join('');
 const USER = 'supportuscycle', HOST = 'gmail.com';
-const EMAIL = `<a href="${enc('mailto:')}${enc(USER)}&#64;${enc(HOST)}">${enc(USER)}<span class="decoy">.nospam</span>&#64;${enc(HOST)}</a>`;
+const EMAIL = `<a href="${enc('mailto:')}${enc(USER)}&#64;${enc(HOST)}">${enc(USER)}&#64;${enc(HOST)}</a>`;
 
 const rel = (from, to) => {
   const up = from.split('/').length - 1;
@@ -53,7 +64,7 @@ function readFragment(path) {
   const raw = readFileSync(join(root, 'pages', path), 'utf8');
   const m = raw.match(/^<!--\s*title:\s*(.*?)\s*\|\s*description:\s*(.*?)\s*-->\r?\n/);
   if (!m) throw new Error(`missing header line in pages/${path}`);
-  return { title: m[1], description: m[2].replaceAll('"', '&quot;'), body: raw.slice(m[0].length).replaceAll('{{EMAIL}}', EMAIL) };
+  return { title: m[1], description: m[2].replaceAll('"', '&quot;'), body: raw.slice(m[0].length).replaceAll('{{EMAIL}}', EMAIL).replaceAll('{{BETA}}', BETA) };
 }
 
 function layout({ lang, file, other, otherLang, current, title, description, body }) {
@@ -94,6 +105,7 @@ ${body.trim()}
 <div class="wrap">
 <p>${ui.foot}</p>
 <a href="${rel(file, 'impressum.html')}">${ui.impressum}</a>
+<a href="${rel(file, pageOf('app-privacy'))}">${ui.appPrivacy}</a>
 <a href="${rel(file, 'datenschutz.html')}">${ui.privacy}</a>
 </div>
 </footer>
@@ -118,4 +130,23 @@ for (const l of LEGAL) {
   const frag = readFragment(`legal/${l.key}.html`);
   write(l.file, layout({ lang: 'de', file: l.file, other: null, current: null, ...frag }));
 }
-console.log(`built ${PAGES.length * 2 + LEGAL.length} pages`);
+for (const r of REDIRECTS) {
+  const to = rel(r.from, r.to);
+  write(r.from, `<!doctype html>
+<!-- generated by tools/build.mjs – this address moved (order W2) -->
+<html lang="${r.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${r.lang === 'de' ? 'Weitergeleitet' : 'Moved'} – US</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${abs(r.to)}">
+<meta http-equiv="refresh" content="0; url=${to}">
+</head>
+<body>
+<p><a href="${to}">${r.lang === 'de' ? 'Diese Seite ist umgezogen – hier weiter.' : 'This page has moved – continue here.'}</a></p>
+</body>
+</html>
+`);
+}
+console.log(`built ${PAGES.length * 2 + LEGAL.length} pages, ${REDIRECTS.length} forwards`);
