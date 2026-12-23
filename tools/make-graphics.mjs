@@ -59,7 +59,7 @@ const T = {
       phases: [['Period'], ['After the', 'period'], ['Around', 'ovulation'], ['After ovulation'], ['Before the', 'period']],
       names: { e: 'Estrogen', p: 'Progesterone', o: 'Ovulation hormone' },
       ov: 'Ovulation', day: 'Day',
-      foot: ['A simple drawing – every body is different. Each line has its own scale. Only about 13 in 100 cycles last exactly 28 days.', 'Not a forecast for any one person – not for contraception. Sources: Häggström 2014 (typical daily values, smoothed); Bull 2019.']
+      foot: ['A simple drawing – every body is different. Each line has its own scale. Only about 13 in 100 cycles last exactly 28 days.', 'Not a forecast for any one person – not for contraception or planning a pregnancy.', 'Sources: Häggström 2014 (typical daily values, smoothed); Bull 2019.']
     },
     day: {
       title: 'One day: testosterone in men',
@@ -95,7 +95,7 @@ const T = {
       phases: [['Periode'], ['Nach der', 'Periode'], ['Rund um den', 'Eisprung'], ['Nach dem Eisprung'], ['Vor der', 'Periode']],
       names: { e: 'Östrogen', p: 'Progesteron', o: 'Eisprung-Hormon' },
       ov: 'Eisprung', day: 'Tag',
-      foot: ['Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala. Nur etwa 13 von 100 Zyklen dauern genau 28 Tage.', 'Keine Vorhersage für einzelne Personen – nicht zur Verhütung. Quellen: Häggström 2014 (typische Tageswerte, geglättet); Bull 2019.']
+      foot: ['Vereinfacht gezeichnet – jeder Körper ist anders. Jede Linie hat ihre eigene Skala. Nur etwa 13 von 100 Zyklen dauern genau 28 Tage.', 'Keine Vorhersage für einzelne Personen – weder zur Verhütung noch zur Planung einer Schwangerschaft.', 'Quellen: Häggström 2014 (typische Tageswerte, geglättet); Bull 2019.']
     },
     day: {
       title: 'Ein Tag: Testosteron bei Männern',
