@@ -9,6 +9,15 @@ no analytics, no external fonts or CDNs. Hosted free on GitHub Pages.
 2. Rebuild: `node tools/build.mjs` (writes `site/*.html` – never edit those directly).
 3. Check: `node tools/check-links.mjs` (add `--offline` to skip external links).
 
+## Beta and launch texts (order AK, 23 Dec 2026)
+Some texts hold only now (beta) or only from the App Store launch on (US Plus, export, German app).
+In `pages/` they are marked, also inside a sentence:
+- `<!--beta-->…<!--/beta-->` – shown now, left out at launch.
+- `<!--launch-->…<!--/launch-->` – prepared, left out now (not even in the HTML source).
+
+`node tools/build.mjs` builds the beta site (default). At launch: `LAUNCH=1 node tools/build.mjs`, check,
+then remove the markers (and the beta parts) from `pages/` in one commit.
+
 ## Folders
 | Path | What |
 |---|---|

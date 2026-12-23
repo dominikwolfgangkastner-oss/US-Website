@@ -44,8 +44,8 @@ const NAV = {
 // The beta (order W2): TestFlight public link; later replaced by the App Store badge.
 const BETA = 'https://testflight.apple.com/join/pq142rdV';
 const UI = {
-  en: { skip: 'Skip to content', nav: 'Main', switchTo: 'Deutsch', impressum: 'Imprint (Impressum)', privacy: 'Website privacy policy (Datenschutz)', appPrivacy: 'App privacy policy', foot: 'US – together through the cycle. Estimates – not for contraception.' },
-  de: { skip: 'Zum Inhalt', nav: 'Hauptmenü', switchTo: 'English', impressum: 'Impressum', privacy: 'Datenschutz Website', appPrivacy: 'Datenschutz App', foot: 'US – zusammen durch den Zyklus. Schätzungen – nicht zur Verhütung.' }
+  en: { skip: 'Skip to content', nav: 'Main', switchTo: 'Deutsch', impressum: 'Imprint (Impressum)', privacy: 'Website privacy policy (Datenschutz)', appPrivacy: 'App privacy policy', foot: 'US – together through the cycle. Estimates – not for contraception or planning a pregnancy.' },
+  de: { skip: 'Zum Inhalt', nav: 'Hauptmenü', switchTo: 'English', impressum: 'Impressum', privacy: 'Datenschutz Website', appPrivacy: 'Datenschutz App', foot: 'US – zusammen durch den Zyklus. Schätzungen – nicht zur Verhütung oder Schwangerschaftsplanung.' }
 };
 
 // The support address: every character as an HTML entity, so simple address harvesters
@@ -60,8 +60,20 @@ const rel = (from, to) => {
   return '../'.repeat(up) + to;
 };
 
+// Order AK (23 Dec 2026): texts that hold only for the beta or only from the App Store launch on.
+// In pages/: <!--beta-->…<!--/beta--> and <!--launch-->…<!--/launch--> (also inside a sentence).
+// Default build = beta: launch parts are left out completely (not even in the HTML source).
+// At launch: LAUNCH=1 node tools/build.mjs – beta parts are left out, launch parts shown.
+const LAUNCH = process.env.LAUNCH === '1';
+function stage(text) {
+  const [drop, keep] = LAUNCH ? ['beta', 'launch'] : ['launch', 'beta'];
+  return text
+    .replace(new RegExp(`<!--${drop}-->[\\s\\S]*?<!--/${drop}-->\\n?`, 'g'), '')
+    .replace(new RegExp(`<!--/?${keep}-->`, 'g'), '');
+}
+
 function readFragment(path) {
-  const raw = readFileSync(join(root, 'pages', path), 'utf8');
+  const raw = stage(readFileSync(join(root, 'pages', path), 'utf8'));
   const m = raw.match(/^<!--\s*title:\s*(.*?)\s*\|\s*description:\s*(.*?)\s*-->\r?\n/);
   if (!m) throw new Error(`missing header line in pages/${path}`);
   return { title: m[1], description: m[2].replaceAll('"', '&quot;'), body: raw.slice(m[0].length).replaceAll('{{EMAIL}}', EMAIL).replaceAll('{{BETA}}', BETA) };
